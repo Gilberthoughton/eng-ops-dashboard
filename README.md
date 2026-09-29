@@ -57,9 +57,11 @@ Release History, all rendered through one generic, strongly-typed table.
 full-text search across table rows, and a task-status filter. All filter state
 lives in a single store, so every panel reacts consistently.
 
-**Robust UI states** — every async surface has explicit **loading** (skeletons),
-**error** (with retry), and **empty** states. No spinners-of-death, no blank
-screens.
+**Robust UI states** — the dashboard has explicit **loading** (skeletons),
+**error** (with retry), and **empty** states. One gap worth naming: the error
+state renders only when there is no data, so a refresh that fails *after* a
+successful load currently leaves the previous data on screen without surfacing
+the failure.
 
 **Responsive** — a single-column mobile layout scales up to a 4-column KPI grid
 and 2-column chart grid on desktop.
@@ -70,7 +72,7 @@ and 2-column chart grid on desktop.
 
 | Concern          | Choice                                            |
 | ---------------- | ------------------------------------------------- |
-| Framework        | Next.js 15 (App Router, React Server + Client)    |
+| Framework        | Next.js 15 (App Router; client components throughout) |
 | Language         | TypeScript (`strict`, `noUncheckedIndexedAccess`) |
 | Styling          | TailwindCSS 3 with a semantic token theme         |
 | State management | Zustand                                           |
